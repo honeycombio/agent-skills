@@ -11,6 +11,11 @@
       "name": "honeycomb",
       "source": "honeycomb",
       "description": "Skills, agents, and workflows for Honeycomb observability"
+    },
+    {
+      "name": "honeycomb-refinery",
+      "source": "refinery",
+      "description": "Skills for running Honeycomb Refinery, the tail-based sampling proxy"
     }
   ]
 }

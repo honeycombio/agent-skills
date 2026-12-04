@@ -8,6 +8,19 @@ Honeycomb observability skills for AI coding agents. Adds query patterns, produc
 - **2 agents** — `honeycomb-investigator` for autonomous multi-step production debugging, `instrumentation-advisor` for codebase-to-Honeycomb gap analysis (Claude Code and Cursor)
 - **1 command** — `/honeycomb-setup` for interactive MCP server configuration (Claude Code and Cursor)
 
+## Plugins
+
+This repository is a marketplace, `honeycomb-plugins`, with two plugins:
+
+| Plugin | Directory | For |
+|--------|-----------|-----|
+| `honeycomb` | [`honeycomb/`](honeycomb/) | Querying and investigating in Honeycomb, SLOs, OpenTelemetry instrumentation |
+| `honeycomb-refinery` | [`refinery/`](refinery/) | Running self-hosted [Refinery](https://docs.honeycomb.io/manage-data-volume/sample/honeycomb-refinery/) 3.x; see [its README](refinery/README.md) |
+
+Both declare the same Honeycomb MCP server, so installing both gives one connection
+in Claude Code and Codex. The install commands below use `honeycomb`; replace it with
+`honeycomb-refinery` to install the Refinery plugin.
+
 ## Supported Tools
 
 **Full Plugin Install:**
@@ -112,14 +125,16 @@ Each skill declares `metadata.stability` in its frontmatter:
 
 ## Versioning
 
-The Claude Code plugin uses semantic versioning. Its version in
-`honeycomb/.claude-plugin/plugin.json` is the single source of truth for update
-detection. Every pull request that changes files under `honeycomb/` must bump
-that version so existing installations receive the changes. A pull request whose
+Each plugin has its own semantic version. Its version in
+`<plugin>/.claude-plugin/plugin.json` is the single source of truth for update
+detection. Every pull request that changes files under `honeycomb/` or `refinery/`
+must bump that plugin's version so existing installations receive the changes. A
+pull request whose
 changes should ship in a later release, such as one of several that sync skills,
 can carry the `skip-plugin-version-bump` label to skip the check. The release
 pull request then bumps the version.
 
-The repository-level marketplace version in `.claude-plugin/marketplace.json`
-matches the plugin version. The marketplace plugin entry intentionally omits a
-second version field because Claude Code gives the plugin manifest precedence.
+The repository-level marketplace version in `.claude-plugin/marketplace.json` is
+the catalog's own version. Bump it when `marketplace.json` itself changes, such as
+when a plugin is added. The marketplace plugin entries intentionally omit a version
+field because Claude Code gives the plugin manifest precedence.

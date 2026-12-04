@@ -1,0 +1,21 @@
+{
+  "name": "honeycomb-refinery",
+  "version": "0.1.0",
+  "description": "Skills for running Honeycomb Refinery, the tail-based sampling proxy: review a Refinery deployment's config, rules, and Helm values, and find where its own telemetry is sent.",
+  "author": {
+    "name": "Honeycomb",
+    "url": "https://honeycomb.io"
+  },
+  "homepage": "https://docs.honeycomb.io/manage-data-volume/sample/honeycomb-refinery/",
+  "repository": "https://github.com/honeycombio/agent-skill",
+  "license": "MIT",
+  "mcpServers": "./.mcp.json",
+  "keywords": [
+    "honeycomb",
+    "refinery",
+    "sampling",
+    "tail-sampling",
+    "observability",
+    "mcp"
+  ]
+}
