@@ -1,0 +1,39 @@
+{
+  "name": "honeycomb-refinery",
+  "version": "0.1.0",
+  "description": "Skills for running Honeycomb Refinery, the tail-based sampling proxy: review a Refinery deployment's config, rules, and Helm values, and find where its own telemetry is sent.",
+  "author": {
+    "name": "Honeycomb",
+    "url": "https://honeycomb.io"
+  },
+  "homepage": "https://docs.honeycomb.io/manage-data-volume/sample/honeycomb-refinery/",
+  "repository": "https://github.com/honeycombio/agent-skill",
+  "license": "MIT",
+  "keywords": [
+    "honeycomb",
+    "refinery",
+    "sampling",
+    "tail-sampling",
+    "observability",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Honeycomb Refinery",
+    "shortDescription": "Honeycomb Refinery operations",
+    "longDescription": "Review a Honeycomb Refinery deployment's config.yaml, rules.yaml, and Helm values for mistakes, and find which Honeycomb team and environment receive Refinery's own telemetry.",
+    "developerName": "Honeycomb",
+    "category": "Developer Tools",
+    "capabilities": ["Read"],
+    "websiteURL": "https://honeycomb.io",
+    "brandColor": "#FEC514",
+    "composerIcon": "./assets/logo-square.png",
+    "logo": "./assets/logo-square.png",
+    "defaultPrompt": [
+      "Review my Refinery config and rules for mistakes.",
+      "Check my Refinery Helm values file.",
+      "Where does my Refinery send its own metrics and logs?"
+    ]
+  }
+}

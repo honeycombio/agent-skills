@@ -4,18 +4,25 @@ import pathlib
 
 import pytest
 
+from tests.constants import PLUGINS
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+# The honeycomb/ plugin, which alone has agents, commands, and hooks
 PLUGIN_ROOT = REPO_ROOT / "honeycomb"
-SKILLS_DIR = PLUGIN_ROOT / "skills"
 AGENTS_DIR = PLUGIN_ROOT / "agents"
 COMMANDS_DIR = PLUGIN_ROOT / "commands"
-PLUGIN_JSON = PLUGIN_ROOT / ".claude-plugin" / "plugin.json"
 MARKETPLACE_JSON = REPO_ROOT / ".claude-plugin" / "marketplace.json"
-PRODUCT_PLUGIN_JSONS = {
-    "claude": PLUGIN_ROOT / ".claude-plugin" / "plugin.json",
-    "cursor": PLUGIN_ROOT / ".cursor-plugin" / "plugin.json",
-    "codex": PLUGIN_ROOT / ".codex-plugin" / "plugin.json",
+PRODUCT_MANIFEST_DIRS = {
+    "claude": ".claude-plugin",
+    "cursor": ".cursor-plugin",
+    "codex": ".codex-plugin",
 }
+# (product, plugin directory, manifest path) for every plugin in the repo
+PRODUCT_PLUGIN_JSONS = [
+    (product, plugin_dir, REPO_ROOT / plugin_dir / manifest_dir / "plugin.json")
+    for plugin_dir in PLUGINS
+    for product, manifest_dir in PRODUCT_MANIFEST_DIRS.items()
+]
 PRODUCT_MARKETPLACE_JSONS = {
     "claude": REPO_ROOT / ".claude-plugin" / "marketplace.json",
     "cursor": REPO_ROOT / ".cursor-plugin" / "marketplace.json",
@@ -25,29 +32,18 @@ CODEOWNERS = REPO_ROOT / ".github" / "CODEOWNERS"
 
 
 @pytest.fixture
-def plugin_root():
-    return PLUGIN_ROOT
-
-
-@pytest.fixture
-def skills_dir():
-    return SKILLS_DIR
-
-
-@pytest.fixture
-def plugin_json_path():
-    return PLUGIN_JSON
-
-
-@pytest.fixture
 def marketplace_json_path():
     return MARKETPLACE_JSON
 
 
 @pytest.fixture
 def skill_md_files():
-    """Return all SKILL.md files."""
-    return sorted(SKILLS_DIR.glob("*/SKILL.md"))
+    """Return all SKILL.md files in every plugin."""
+    return sorted(
+        path
+        for plugin_dir in PLUGINS
+        for path in (REPO_ROOT / plugin_dir / "skills").glob("*/SKILL.md")
+    )
 
 
 @pytest.fixture
