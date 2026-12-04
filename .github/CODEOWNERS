@@ -18,3 +18,4 @@ honeycomb/skills/slos-and-triggers/             @honeycombio/developer-relations
 
 # The honeycomb-refinery plugin is owned by the OpenTelemetry team
 refinery/                                       @honeycombio/oss-maintainers
+refinery/skills/refinery-config-review/         @honeycombio/oss-maintainers
