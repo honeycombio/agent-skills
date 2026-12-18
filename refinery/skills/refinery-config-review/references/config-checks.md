@@ -1,8 +1,16 @@
 # Refinery Config Checks
 
-Checks for a Refinery 3.x config file. Defaults and behavior here are from Refinery
-3.5.0. If the deployment runs an older 3.x release, check that release's `config.md`
-before relying on a default.
+Checks for a Refinery 3.x config file.
+
+## Contents
+
+- Removed settings: Refinery won't start
+- Memory
+- Stress Relief
+- Telemetry about sampling decisions
+- Trace timing
+- Cluster and network
+- Queues
 
 ## Removed settings: Refinery won't start
 
@@ -22,6 +30,10 @@ apply the replacement if there is one.
 | `RedisPeerManagement.Strategy`, `Specialized.Collector`, `Specialized.CacheOverrunStrategy`, `SampleCache.Type` | 1.21 | None; remove |
 
 A misspelled field name is also an error. The validator suggests the closest real name.
+
+A Refinery built from source without a version (`refinery --version` prints `dev`)
+reports removed settings as warnings: `--validate` exits 0 and `--write-config` still
+writes the file. Release builds and images treat them as errors.
 
 Use the 3 × `CacheCapacity` rule only to convert an old config, not as sizing guidance.
 

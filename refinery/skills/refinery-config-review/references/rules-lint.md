@@ -4,6 +4,16 @@ Refinery's validator checks the rules file's structure: `RulesVersion: 2`, a
 `__default__` sampler, known field names, and value types. It accepts every problem
 below. Each one makes a rule behave differently from what its author intended.
 
+## Contents
+
+- How rules are applied
+- Checks: catch-all rule first, missing `Datatype`, negative operators,
+  `has-root-span` with `Scope: span`, `root.` fields with `not-exists`, field names
+  that don't exist
+- Dynamic samplers: `FieldList` without `root.`, high-cardinality fields, per-instance
+  throughput goals
+- Drop rules
+
 ## How rules are applied
 
 - **`Samplers` keys are targets.** Each key is a Honeycomb environment name, matched
@@ -39,13 +49,16 @@ string field. Set `Datatype` (`string`, `int`, `float`, or `bool`) on every cond
 Use `int` or `float` for numeric comparisons. With `Datatype: string`, `>` and `<`
 compare text, so `"99"` is greater than `"500"`.
 
-### Negative operators with `Scope: trace`
+### Negative operators
 
-`Scope` defaults to `trace`, so each condition can match a different span. A negative
-operator (`!=`, `does-not-contain`, `not-exists`, `not-in`) is then true if **any** span
-in the trace satisfies it. That's almost always true. For example, a trace with any span
-lacking `error` matches `error not-exists`. Use `Scope: span` for rules with negative
-operators.
+A negative operator (`!=`, `does-not-contain`, `not-exists`, `not-in`) is true if **any**
+span in the trace satisfies it. That's almost always true. For example, a trace where one
+span has `error` and another doesn't matches `error not-exists`. A lone negative condition
+behaves this way with `Scope: trace` and with `Scope: span`.
+
+`Scope: span` helps only when the rule's other conditions must hold on the same span as
+the negative one. The usual fix is to match the positive case first, such as `error
+exists`, and let other traces fall through to later rules.
 
 ### `has-root-span` with `Scope: span`
 

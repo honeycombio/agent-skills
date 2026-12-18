@@ -4,8 +4,8 @@ The `honeycomb/refinery` chart (https://github.com/honeycombio/helm-charts) buil
 Refinery's config and rules from the values file. Some settings are filled in by the
 chart, not by the user, so the values file alone doesn't show the effective config.
 
-Details here are from chart version 3.5.0. Check the chart version the user deploys;
-its `values.yaml` and `templates/_helpers.tpl` are the source of truth.
+The chart's `values.yaml` and `templates/_helpers.tpl` for the deployed chart version
+are the source of truth.
 
 ## Render before reviewing
 
@@ -63,8 +63,9 @@ Hosts set explicitly under `config:` win over `region`.
   `resources.limits.memory`.
 - **`config.Collection.AvailableMemory` is set by hand.** It no longer follows the pod's
   memory limit. Compare it with `resources.limits.memory` (see `config-checks.md`).
-- **`resources.limits.memory` is unset.** `AvailableMemory` renders as an empty string,
-  which fails validation, so Refinery doesn't start. Set a memory limit.
+- **`resources.limits.memory` is null or removed.** The chart default is `2Gi`. Without a
+  limit, `AvailableMemory` renders as an empty string, which fails validation, so
+  Refinery doesn't start. Set a memory limit.
 - **`LiveReload: false`.** A change to the rules ConfigMap restarts every pod instead of
   being reloaded in place.
 - **`autoscaling.enabled: true`.** Adding or removing pods moves trace ownership between

@@ -1,13 +1,11 @@
 ---
 name: refinery-config-review
 description: >
-  Review a self-hosted Honeycomb Refinery 3.x deployment's config.yaml, rules.yaml, and
-  Helm values for settings that stop Refinery from starting, settings with non-obvious
-  effects, and rule mistakes the validator accepts. Also finds which Honeycomb team and
-  environment receive Refinery's own telemetry. Works without a Honeycomb account.
-  Trigger phrases: "review my Refinery config", "check my rules.yaml", "lint Refinery
-  rules", "is my Refinery helm values file right", "why won't Refinery start", "where
-  does Refinery send its metrics".
+  Review Honeycomb Refinery 3.x config.yaml, rules.yaml and Helm values. Use for
+  "review my Refinery config", "lint Refinery rules", "why won't Refinery start",
+  "where does Refinery send its metrics". Finds startup errors, settings with
+  non-obvious effects, and rules the validator accepts but that misbehave. No
+  Honeycomb account needed.
 metadata:
   version: "0.1.0"
   stability: development
@@ -19,6 +17,10 @@ This skill reads Refinery's config and rules, reports problems, and produces a s
 block of **effective values** for later diagnosis. It does not need the Honeycomb MCP
 server. If the deployment runs Refinery 2.x or older, say that 2.x is no longer
 supported, and recommend upgrading before tuning anything.
+
+The defaults and behavior in this skill were checked against Refinery 3.5.0 and Helm
+chart 3.5.0. For another release, check its `config.md` and chart `values.yaml` before
+relying on a default.
 
 ## Workflow
 
@@ -47,8 +49,9 @@ deployment runs.
 # Validate: exit 0 if valid, 1 with a list of errors if not
 refinery -c config.yaml -r rules.yaml --validate
 
-# Write the effective config, with defaults and environment variables applied
-refinery -c config.yaml -r rules.yaml --write-config /tmp/effective-config.yaml
+# Write the effective config, with defaults and environment variables applied.
+# umask 077 makes the file readable only by you; Refinery otherwise creates it as 0644.
+(umask 077; refinery -c config.yaml -r rules.yaml --write-config /tmp/effective-config.yaml)
 ```
 
 **`--write-config` writes secrets in plain text**, including those from environment

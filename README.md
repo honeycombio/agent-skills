@@ -18,8 +18,11 @@ This repository is a marketplace, `honeycomb-plugins`, with two plugins:
 | `honeycomb-refinery` | [`refinery/`](refinery/) | Running self-hosted [Refinery](https://docs.honeycomb.io/manage-data-volume/sample/honeycomb-refinery/) 3.x; see [its README](refinery/README.md) |
 
 Both declare the same Honeycomb MCP server, so installing both gives one connection
-in Claude Code and Codex. The install commands below use `honeycomb`; replace it with
-`honeycomb-refinery` to install the Refinery plugin.
+in Claude Code and Codex. The install commands below are for `honeycomb`. To install the
+Refinery plugin, use the plugin name `honeycomb-refinery`. GitHub Copilot CLI takes the
+directory instead: `copilot plugin install honeycombio/agent-skill:refinery`. The
+cursor.directory listing covers `honeycomb` only; in Cursor, install the Refinery plugin
+through a Team Marketplace import.
 
 ## Supported Tools
 

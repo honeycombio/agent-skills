@@ -23,7 +23,7 @@ Notes:
 
 - **Hosts** default to `https://api.honeycomb.io`. The env var `REFINERY_TELEMETRY_ENDPOINT`
   overrides all three. Environment variables take precedence over values in the file.
-- **The traces key variable:** Refinery 3.5.0 reads `REFINERY_OTEL_TRACES_API_KEY`. Its
+- **The traces key variable:** Refinery reads `REFINERY_OTEL_TRACES_API_KEY`. Its
   config docs name `REFINERY_HONEYCOMB_TRACES_API_KEY`, which it doesn't read.
 - **Defaults send nothing to Honeycomb.** `OTelMetrics` and `OTelTracing` are off, and
   `Logger.Type` defaults to `stdout`. The Helm chart turns on `PrometheusMetrics`
