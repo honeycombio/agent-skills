@@ -20,14 +20,14 @@ Only Refinery 3.x is covered.
 Claude Code:
 
 ```bash
-claude plugin marketplace add honeycombio/agent-skills
+claude plugin marketplace add honeycombio/agent-skill
 claude plugin install honeycomb-refinery@honeycomb-plugins
 ```
 
 Codex:
 
 ```bash
-codex plugin marketplace add honeycombio/agent-skills
+codex plugin marketplace add honeycombio/agent-skill
 codex plugin add honeycomb-refinery@honeycomb-plugins
 ```
 

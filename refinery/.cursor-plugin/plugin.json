@@ -8,7 +8,7 @@
   },
   "publisher": "Honeycomb",
   "homepage": "https://docs.honeycomb.io/manage-data-volume/sample/honeycomb-refinery/",
-  "repository": "https://github.com/honeycombio/agent-skills",
+  "repository": "https://github.com/honeycombio/agent-skill",
   "license": "MIT",
   "logo": "assets/logo-square.png",
   "keywords": [
