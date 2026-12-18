@@ -7,7 +7,7 @@
     "url": "https://honeycomb.io"
   },
   "homepage": "https://docs.honeycomb.io/manage-data-volume/sample/honeycomb-refinery/",
-  "repository": "https://github.com/honeycombio/agent-skill",
+  "repository": "https://github.com/honeycombio/agent-skills",
   "license": "MIT",
   "keywords": [
     "honeycomb",
