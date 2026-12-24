@@ -25,6 +25,7 @@ Honeycomb observability skills for AI coding agents. Adds query patterns, produc
 | VS Code Copilot | `.github/skills/` | `.vscode/mcp.json` |
 | OpenAI Codex CLI | `honeycomb/skills/` | `~/.codex/config.toml` |
 | Cline | Rules system | `cline_mcp_settings.json` |
+| [Nodecode](https://nodecode.ai/docs/install) | `/import honeycombio/agent-skills` | `~/.nodecode/config.jsonc` |
 
 **MCP Server Only:**
 Windsurf, Amazon Q Developer, Continue, and Copilot Coding Agent can connect the Honeycomb MCP server directly. See [Honeycomb Docs: MCP Configuration](https://docs.honeycomb.io/integrations/mcp/configuration-guide/) for setup instructions.
@@ -92,6 +93,14 @@ auggie plugin install honeycomb
 ```bash
 copilot plugin install honeycombio/agent-skills:honeycomb
 ```
+
+### Nodecode
+
+```
+/import honeycombio/agent-skills
+```
+
+The import links the skills and adds the Honeycomb MCP server to `~/.nodecode/config.jsonc`. Open `/mcp`, turn the honeycomb server on, and sign in with OAuth.
 
 ## Tests
 
