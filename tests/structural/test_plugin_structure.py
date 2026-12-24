@@ -184,3 +184,9 @@ def test_skill_reference_paths_use_plugin_root(skill_md_files):
         "Found bare references/ paths without ${CLAUDE_PLUGIN_ROOT} prefix:\n"
         + "\n".join(violations)
     )
+
+
+def test_hooks_json_has_only_hooks(plugin_root):
+    """Codex rejects the whole hook file if it has any other top-level field."""
+    data = json.loads((plugin_root / "hooks" / "hooks.json").read_text())
+    assert set(data) == {"hooks"}

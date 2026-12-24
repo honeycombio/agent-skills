@@ -1,5 +1,4 @@
 {
-  "description": "Pre-query column validation via schema caching. Catches unknown column errors before they hit the API by building a per-session schema cache from find_columns / get_dataset_columns / get_dataset results.",
   "hooks": {
     "PostToolUse": [
       {
