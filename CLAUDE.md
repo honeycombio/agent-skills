@@ -2,20 +2,25 @@
 
 ## Repository Structure
 
-This repo contains a single Claude Code plugin at `honeycomb/`. The root also has a marketplace manifest at `.claude-plugin/marketplace.json` and test infrastructure under `tests/`.
+This repo is a marketplace (`honeycomb-plugins`) with two plugins: `honeycomb` at `honeycomb/` and `honeycomb-refinery` at `refinery/`. The root has marketplace manifests for Claude Code (`.claude-plugin/marketplace.json`), Cursor (`.cursor-plugin/marketplace.json`), and Codex (`.agents/plugins/marketplace.json`), and test infrastructure under `tests/`.
 
 ```
-honeycomb/                    # Plugin root
-  .claude-plugin/plugin.json  # Plugin manifest
-  skills/                     # 8 skill directories, each with SKILL.md + references/
+honeycomb/                    # Plugin "honeycomb"
+  .claude-plugin/plugin.json  # Plugin manifest (also .cursor-plugin/, .codex-plugin/)
+  skills/                     # Skill directories, each with SKILL.md + references/
   agents/                     # Agent definitions (.md)
   commands/                   # Slash commands (.md)
   hooks/                      # hooks.json + scripts/ for query validation
+refinery/                     # Plugin "honeycomb-refinery", owned by @honeycombio/oss-maintainers
+  .claude-plugin/plugin.json  # Plugin manifest (also .cursor-plugin/, .codex-plugin/)
+  skills/                     # Refinery 3.x skills
 ```
 
 ## Key Conventions
 
-- All versions (plugin.json, marketplace.json, skill metadata) must stay in sync
+- Each plugin has its own version in `<plugin>/.claude-plugin/plugin.json`; bump it when the plugin changes
+- `.claude-plugin/marketplace.json` has its own version; bump it when that file changes
+- Every plugin declares the Honeycomb MCP server with identical `.mcp.json` and `mcp.json`, so clients that install several plugins merge them into one connection
 - Skill frontmatter must include `name`, `description`, and `metadata.version`
 - Skills declare `metadata.stability` (`development` or `stable`); see [Skill stability](#skill-stability)
 - All intra-plugin paths use `${CLAUDE_PLUGIN_ROOT}`, never hardcoded paths
@@ -33,14 +38,15 @@ make test      # runs structural tests only
 Structural tests verify:
 - Plugin manifest, marketplace manifest, and directory layout
 - YAML frontmatter presence and required fields in all components
-- Version consistency across plugin.json and marketplace.json
+- Every plugin is listed in all three marketplaces, without a duplicate version field
+- Every plugin declares the same Honeycomb MCP server
 - The validate-query.sh hook behavior (subprocess-based unit tests)
 
 The `tests/scenarios/` and `tests/skill-pressure/` suites require a Honeycomb API key and are not part of the default `make test` target.
 
 ## Adding a New Skill
 
-1. Create `honeycomb/skills/<skill-name>/SKILL.md` with frontmatter:
+1. Create `<plugin>/skills/<skill-name>/SKILL.md` with frontmatter:
    ```yaml
    ---
    name: skill-name
@@ -51,8 +57,8 @@ The `tests/scenarios/` and `tests/skill-pressure/` suites require a Honeycomb AP
      stability: development
    ---
    ```
-2. Add reference files in `honeycomb/skills/<skill-name>/references/`
-3. Add the skill name to `REQUIRED_SKILLS` in `tests/constants.py`
+2. Add reference files in `<plugin>/skills/<skill-name>/references/`
+3. Add the skill name to that plugin's list in `REQUIRED_SKILLS` in `tests/constants.py`, and a line for it in `.github/CODEOWNERS`
 4. Run `make test` to verify structure
 
 ## Skill stability
