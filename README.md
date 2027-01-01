@@ -29,6 +29,19 @@ Honeycomb observability skills for AI coding agents. Adds query patterns, produc
 **MCP Server Only:**
 Windsurf, Amazon Q Developer, Continue, and Copilot Coding Agent can connect the Honeycomb MCP server directly. See [Honeycomb Docs: MCP Configuration](https://docs.honeycomb.io/integrations/mcp/configuration-guide/) for setup instructions.
 
+[Agent Foundation (`a13n`)](https://a13n.dev/integrations/#honeycomb) also includes Honeycomb as a built-in remote MCP preset (OAuth):
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-honeycomb
+name: Honeycomb
+transport:
+  url: https://mcp.honeycomb.io/mcp
+  oauth:
+    registration: dcr
+```
+
 For detailed setup instructions for each tool, see [Honeycomb Docs: Agent Skills Setup](https://docs.honeycomb.io/integrations/agent-skills/).
 
 ## Install
